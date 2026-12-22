@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration | StudentHub</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f3fa;
+            font-family: Arial, sans-serif;
+        }
+
+        .register-container {
+            max-width: 950px;
+            margin: 45px auto;
+        }
+
+        .register-card {
+            background: white;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+        }
+
+        .main-title {
+            color: #5636a5;
+            font-weight: 700;
+        }
+
+        .section-title {
+            color: #5636a5;
+            font-weight: 600;
+            font-size: 17px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-control, .form-select {
+            padding: 11px;
+            border-radius: 8px;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #7654c5;
+            box-shadow: 0 0 0 0.2rem rgba(118,84,197,0.15);
+        }
+
+        .btn-register {
+            background: #6242ae;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .btn-register:hover {
+            background: #4c318d;
+            color: white;
+        }
+
+        .profile-preview {
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #7654c5;
+            background: #f0ecfa;
+        }
+
+        .required {
+            color: red;
+        }
+
+        @media(max-width: 576px) {
+            .register-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container register-container">
+
+    <div class="register-card">
+
+        <!-- Heading -->
+        <div class="text-center mb-4">
+            <h2 class="main-title">Student Registration</h2>
+            <p class="text-muted">
+                Create your StudentHub account
+            </p>
+        </div>
+
+        <form id="registerForm"
+              action="/register"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <!-- PERSONAL DETAILS -->
+            <h5 class="section-title">01. Personal Information</h5>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">
+                        First Name <span class="required">*</span>
+                    </label>
+                    <input type="text" name="first_name"
+                           class="form-control"
+                           placeholder="Enter first name"
+                           required maxlength="50">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">
+                        Last Name <span class="required">*</span>
+                    </label>
+                    <input type="text" name="last_name"
+                           class="form-control"
+                           placeholder="Enter last name"
+                           required maxlength="50">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">
+                        Date of Birth
+                    </label>
+                    <input type="date" name="dob"
+                           class="form-control">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Gender</label>
+                    <select name="gender" class="form-select">
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                        <option value="Prefer not to say">
+                            Prefer not to say
+                        </option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- CONTACT DETAILS -->
+            <h5 class="section-title mt-4">
+                02. Contact Information
+            </h5>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">
+                        Phone Number <span class="required">*</span>
+                    </label>
+                    <input type="tel" name="phone"
+                           class="form-control"
+                           placeholder="Enter phone number"
+                           pattern="[0-9]{10}"
+                           maxlength="10" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">
+                        Email Address
+                    </label>
+                    <input type="email" name="email"
+                           class="form-control"
+                           placeholder="example@gmail.com">
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">Address</label>
+                    <textarea name="address"
+                              class="form-control"
+                              rows="2"
+                              placeholder="Enter full address"
+                              maxlength="300"></textarea>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">City</label>
+                    <input type="text" name="city"
+                           class="form-control"
+                           placeholder="Enter city">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">PIN Code</label>
+                    <input type="text" name="pin_code"
+                           class="form-control"
+                           placeholder="Enter PIN code"
+                           pattern="[0-9]{6}"
+                           maxlength="6">
+                </div>
+
+            </div>
+
+            <!-- ACADEMIC DETAILS -->
+            <h5 class="section-title mt-4">
+                03. Academic Information
+            </h5>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">
+                        Present Class <span class="required">*</span>
+                    </label>
+                    <select name="present_class"
+                            class="form-select" required>
+                        <option value="">Select Class</option>
+                        <option value="Class 9">Class 9</option>
+                        <option value="Class 10">Class 10</option>
+                        <option value="Class 11">Class 11</option>
+                        <option value="Class 12">Class 12</option>
+                        <option value="Diploma">Diploma</option>
+                        <option value="Undergraduate">Undergraduate</option>
+                        <option value="Postgraduate">Postgraduate</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Roll Number</label>
+                    <input type="text" name="roll_number"
+                           class="form-control"
+                           placeholder="Enter roll number">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Student ID</label>
+                    <input type="text" name="student_id"
+                           class="form-control"
+                           placeholder="Enter student ID">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">
+                        School / College Name
+                    </label>
+                    <input type="text" name="institution"
+                           class="form-control"
+                           placeholder="Enter institution name">
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">Department / Stream</label>
+                    <input type="text" name="department"
+                           class="form-control"
+                           placeholder="e.g. CSE, Science, Commerce">
+                </div>
+
+            </div>
+
+            <!-- PROFILE PICTURE -->
+            <h5 class="section-title mt-4">
+                04. Profile Picture
+            </h5>
+
+            <div class="text-center mb-3">
+
+                <img id="profilePreview"
+                     src="https://placehold.co/115x115/ece7f5/6242ae?text=Profile"
+                     class="profile-preview mb-3"
+                     alt="Profile Preview">
+
+                <div>
+                    <input type="file"
+                           name="profile_picture"
+                           id="profilePicture"
+                           class="form-control"
+                           accept="image/png,image/jpeg,image/webp">
+                </div>
+
+                <small class="text-muted">
+                    Upload JPG, PNG or WEBP (maximum 2 MB)
+                </small>
+
+            </div>
+
+            <!-- ACCOUNT DETAILS -->
+            <h5 class="section-title mt-4">
+                05. Account Security
+            </h5>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">
+                        Enter Password <span class="required">*</span>
+                    </label>
+                    <input type="password" name="password"
+                           id="password"
+                           class="form-control"
+                           placeholder="Create password"
+                           minlength="8" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">
+                        Re-enter Password <span class="required">*</span>
+                    </label>
+                    <input type="password" name="confirm_password"
+                           id="confirmPassword"
+                           class="form-control"
+                           placeholder="Confirm password"
+                           minlength="8" required>
+                </div>
+
+                <div class="col-12">
+                    <div id="passwordMessage"
+                         class="small text-danger"></div>
+                </div>
+
+            </div>
+
+            <!-- TERMS -->
+            <div class="form-check mt-4">
+                <input class="form-check-input"
+                       type="checkbox"
+                       id="terms"
+                       required>
+                <label class="form-check-label" for="terms">
+                    I agree to the Terms and Conditions.
+                </label>
+            </div>
+
+            <!-- SUBMIT -->
+            <div class="d-grid mt-4">
+                <button type="submit"
+                        class="btn btn-register">
+                    Create Account
+                </button>
+            </div>
+
+            <p class="text-center mt-3 mb-0">
+                Already have an account?
+                <a href="/login" class="text-decoration-none">
+                    Login here
+                </a>
+            </p>
+
+        </form>
+    </div>
+</div>
+
+<script>
+    // Profile picture preview
+    const profilePicture = document.getElementById("profilePicture");
+    const profilePreview = document.getElementById("profilePreview");
+
+    profilePicture.addEventListener("change", function() {
+        const file = this.files[0];
+
+        if (!file) return;
+
+        const allowedTypes = [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ];
+
+        if (!allowedTypes.includes(file.type)) {
+            alert("Please select a JPG, PNG or WEBP image.");
+            this.value = "";
+            return;
+        }
+
+        if (file.size > 2 * 1024 * 1024) {
+            alert("Image size must be less than 2 MB.");
+            this.value = "";
+            return;
+        }
+
+        profilePreview.src = URL.createObjectURL(file);
+    });
+
+    // Password matching validation
+    const registerForm = document.getElementById("registerForm");
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirmPassword");
+    const passwordMessage = document.getElementById("passwordMessage");
+
+    registerForm.addEventListener("submit", function(event) {
+
+        if (password.value !== confirmPassword.value) {
+            event.preventDefault();
+
+            passwordMessage.textContent =
+                "Passwords do not match!";
+
+            confirmPassword.focus();
+        } else {
+            passwordMessage.textContent = "";
+        }
+    });
+
+    confirmPassword.addEventListener("input", function() {
+        passwordMessage.textContent = "";
+    });
+</script>
+
+</body>
+</html>
