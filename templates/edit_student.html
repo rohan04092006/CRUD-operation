@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Edit Student Details</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6fb;
+            margin: 0;
+            padding: 30px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background-color: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: left;
+            color: #26345c;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #4256a5;
+            font-size: 19px;
+            margin-top: 25px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, select, textarea {
+            padding: 12px;
+            border: 1px solid #d5d9e2;
+            border-radius: 6px;
+            font-size: 14px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #536bd5;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 75px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .profile-section {
+            margin-top: 25px;
+        }
+
+        .profile-upload {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 15px;
+            background-color: #f8f9fd;
+            border-radius: 8px;
+        }
+
+        .profile-icon {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background-color: #e1e7ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .upload-btn {
+            display: inline-block;
+            padding: 10px 16px;
+            background-color: #e8edff;
+            color: #4256a5;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .upload-btn input {
+            display: none;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            gap: 12px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .save-btn {
+            padding: 12px 25px;
+            background-color: #536bd5;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .save-btn:hover {
+            background-color: #3e53bd;
+        }
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: span 1;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Edit Student</h1>
+
+        <p class="subtitle">
+            Update your personal, contact and academic details.
+        </p>
+
+        <form action="#" method="POST"
+              enctype="multipart/form-data">
+
+            <!-- Personal Information -->
+
+            <h2>Personal Information</h2>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>First Name</label>
+                    <input type="text" name="first_name"
+                           placeholder="Enter first name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Last Name</label>
+                    <input type="text" name="last_name"
+                           placeholder="Enter last name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Date of Birth</label>
+                    <input type="date" name="dob">
+                </div>
+
+                <div class="form-group">
+                    <label>Gender</label>
+                    <select name="gender">
+                        <option value="">Select Gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <!-- Contact Information -->
+
+            <h2>Contact Information</h2>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" name="phone"
+                           placeholder="Enter phone number">
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email"
+                           placeholder="Enter email address" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Address</label>
+                    <textarea name="address"
+                              placeholder="Enter your address"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>City</label>
+                    <input type="text" name="city"
+                           placeholder="Enter city">
+                </div>
+
+                <div class="form-group">
+                    <label>PIN Code</label>
+                    <input type="text" name="pin_code"
+                           placeholder="Enter PIN code">
+                </div>
+
+            </div>
+
+
+            <!-- Academic Information -->
+
+            <h2>Academic Information</h2>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Class</label>
+                    <input type="text" name="class"
+                           placeholder="Enter class">
+                </div>
+
+                <div class="form-group">
+                    <label>Roll Number</label>
+                    <input type="text" name="roll_number"
+                           placeholder="Enter roll number">
+                </div>
+
+                <div class="form-group">
+                    <label>Institution</label>
+                    <input type="text" name="institution"
+                           placeholder="Enter institution name">
+                </div>
+
+                <div class="form-group">
+                    <label>Department</label>
+                    <select name="department">
+                        <option value="">Select Department</option>
+                        <option>CSE</option>
+                        <option>IT</option>
+                        <option>ECE</option>
+                        <option>EE</option>
+                        <option>ME</option>
+                        <option>Civil Engineering</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <!-- Profile Picture -->
+
+            <div class="profile-section">
+
+                <h2>Profile Picture</h2>
+
+                <div class="profile-upload">
+
+                    <div class="profile-icon">
+                        👤
+                    </div>
+
+                    <div>
+
+                        <p><b>Change Profile Picture</b></p>
+
+                        <label class="upload-btn">
+                            Choose New Picture
+                            <input type="file"
+                                   name="profile_picture"
+                                   accept="image/*">
+                        </label>
+
+                        <p style="font-size: 12px; color: #888;">
+                            Select an image from your device.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Action Buttons -->
+
+            <div class="buttons">
+
+                <a href="#" class="back-btn">
+                    ← Back to Dashboard
+                </a>
+
+                <button type="submit" class="save-btn">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>
